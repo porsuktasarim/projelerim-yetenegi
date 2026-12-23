@@ -160,3 +160,9 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
 
 Ayrıntılı kararlar için kullanıcının hafızasındaki AKEKOS notları ve depodaki kod
 birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.
+
+## Ek karar: kurum logoları
+
+- Her organizasyon kaydına (Bakanlık, taşra, il/bölge, AKE, alt birim) logo yüklenebilir (`Organization.logo`, `uploads/logos/`, yetkili rotayla sunulur). Logo yalnız sığdırılarak küçültülür; kırpılmaz, renk/efekt uygulanmaz; SVG kabul edilmez.
+- Çıktılardaki logo kuralları tek tabloda tutulur: `utils/logo.js` → `KURALLAR`. Dayanak: Bakanlık Yayın Yönetmeliği md. 17(1) (birim yayınlarında Bakanlık adı ve logosu zorunlu) ve md. 24 (kurumsal kimlik kılavuzuna uygun kullanım). Künye/tutanak/rapor: Bakanlık logosu üst solda zorunlu, bağlı birimin (en yakın logolu üst birim) logosu üst sağda; etiket ve listelerde logo yok. Yeni resmî çıktı eklenince `LOGO.cikti('<tür>', orgId)` kullanılır.
+- Kurumsal Kimlik Kılavuzu ayrıntıları (boşluk, renk, boyut) kılavuz PDF'i alınınca `KURALLAR`'a işlenir.
