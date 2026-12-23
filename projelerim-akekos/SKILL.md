@@ -36,7 +36,7 @@ Bu dosya genelin üzerine AKEKOS'a özel kuralları ekler; çelişkide bu dosya 
 ```
 app.js                 Express, session, flash, method-override, auth, route bağlama
 lang/tr.js             TÜM arayüz metinleri (res.locals.t)
-models/                Organization, AnaKategori, EkipmanTipi, Demirbase
+models/                Organization, AnaKategori, EkipmanTipi, Demirbase, BakimKaydi, Konum, KonumHareketi
 routes/                auth, dashboard, organization, equipment, data (toplu aktarım)
 utils/barcode.js       <birim-slug>-XXXXX barkod üretici
 utils/dataIO.js        Excel/CSV/JSON içe-dışa aktarım çekirdeği
@@ -107,6 +107,13 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   ilerletir (`utils/bakim.js`). Kayıt silinmez: yanlış açılan `iptal`, kapalı olan `aktif:false`.
   Hurda/kayıp ekipmana bakım açılmaz. Bakım kayıtları toplu aktarımda `maintenance` (sayfa
   `bakimKayitlari`) olarak yer alır; yalnız kapanmış kayıtlar aktarılır.
+- **Depo ve konum (karar: grup ayrı kavram değil):** Depo, iç birimler ve ekipman grupları tek
+  `Konum` koleksiyonudur (ağaç): Depo > bölüm/raf > kutu/konteyner/çanta/set. `depo` alanı kök
+  depoyu gösterir; `tasinabilir` olanlar başka depoya/konuma (ileride araca) içindekilerle taşınır.
+  Ekipmanın konumu `Demirbase.konumId`'dir (aynı anda tek yer). Her taşıma `KonumHareketi`'ne
+  (transfer logu) düşer; içinde ekipman/aktif iç birim olan konum pasife alınamaz. Konumların
+  barkodu ekipmanla aynı uzayı paylaşır; `/e/<kod>` ikisini de bulur. Depo organizasyon ağacında
+  değil ayrı modüldür (`/depot`). Toplu aktarımda `locations` (sayfa `konumlar`), ekipmanda `konum` sütunu.
 - Bir ekipman aynı anda tek yerde bulunur: grupta değilse depoda, gruptaysa grupta.
   Hareketler transfer loguna, bakım/kalibrasyon işlemleri bakım loguna işlenir.
 
