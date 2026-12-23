@@ -1,0 +1,107 @@
+---
+name: projelerim-akekos
+description: AKEKOS (Arama Kurtarma Ekipman Kontrol ve Operasyon Sistemi) üzerinde çalışma kuralları. "AKEKOS'a devam ediyoruz", aramakurtarma.istanbul, porsuktasarim/akekos veya arama kurtarma ekipman/personel/MEL modülleriyle ilgili kod ve tasarım isteklerinde kullanılır; projelerim-genel ile birlikte uygulanır.
+---
+
+# AKEKOS — proje kuralları
+
+**Önce `projelerim-genel` yeteneğini uygula.** Bu dosya onun üzerine AKEKOS'a özel
+kuralları ekler; çelişkide bu dosya geçerlidir.
+
+## 1. Proje bilgisi
+
+- Tam ad: AKEKOS — Arama Kurtarma Ekipman Kontrol ve Operasyon Sistemi.
+- Depo: `porsuktasarim/akekos`. Canlı: `aramakurtarma.istanbul` (geliştirme aşaması,
+  yalnız kullanıcı adıyla giriş).
+- Kullanıcı canlıyı bu depodan **redeploy** eder. Değişiklik `main`'e gönderilmeden
+  canlıda görünmez; işi bitirince commit + push yap ve "redeploy edebilirsin" de.
+- Docker: `Dockerfile` + `docker-compose.yml` (app + mongo). Açılışta `app.js`
+  Bakanlık kaydını ve seed'leri (ana kategoriler, ekipman tipleri) idempotent yükler.
+- Uyum hedefi: INSARAG (BM) ve AFAD akreditasyon/raporlama standartları.
+
+## 2. Kod yapısı (mevcut)
+
+```
+app.js                 Express, session, flash, method-override, auth, route bağlama
+lang/tr.js             TÜM arayüz metinleri (res.locals.t)
+models/                Organization, AnaKategori, EkipmanTipi, Demirbase
+routes/                auth, dashboard, organization, equipment, data (toplu aktarım)
+utils/barcode.js       AKE-YYYYMMDD-XXXXX barkod üretici
+utils/dataIO.js        Excel/CSV/JSON içe-dışa aktarım çekirdeği
+views/<modül>/*.ejs    partials/header + footer (sidebar header içinde)
+seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD listeleri)
+```
+
+- Model alan adları şu an **Türkçe** (`ad`, `kademe`, `ust`, `seriNo`, `durum`…).
+  Planlanan refactor: dosya/değişken/route adları İngilizce, arayüz Türkçe. Refactor
+  kullanıcı istemeden yapılmaz; yeni kod mevcut adlandırmaya uyar.
+- Hedef tema Gentelella (Bootstrap 5.3, Chart.js, jQuery'siz). Mevcut görünümler CDN
+  Bootstrap 5.3 + kendi sidebar'ı ile çalışır; tema geçişi ayrı iş olarak yapılır.
+- Kullanıcı yönetimi/yetki henüz yok; giriş yalnız kullanıcı adıyla.
+
+## 3. Değişmez kurallar
+
+- **Her metin `lang/tr.js`'de.** Menü başlıkları, düğmeler, flash ve hata mesajları,
+  Excel kılavuz metinleri, sütun açıklamaları dahil. Yeni modülde önce dil anahtarlarını
+  ekle, sonra view/route yaz.
+- **Toplu aktarım.** Neredeyse her modül Excel/CSV/JSON ile yüklenebilir ve aynı yapıyla
+  dışa aktarılabilir olacak. Yeni bir modül eklerken:
+  1. `utils/dataIO.js` → `STRUCTURE` içine sütunları (anahtar, zorunluluk Y/C/N/X, tip,
+     seçenekler) ekle; `ORDER`'a bağımlılık sırasına göre yerleştir.
+  2. `lang/tr.js` → `data_entities.<modül>` altına başlık, eşleştirme notu ve her alan
+     için `[Türkçe ad, biçim, açıklama, örnek]` ekle.
+  3. `PROCESSORS` içine ekle/güncelle (upsert) fonksiyonunu, `loadRows`'a dışa aktarımı yaz.
+  4. Liste sayfasına İçe Aktar / Dışa Aktar düğmelerini koy.
+  Kurallar: önce önizleme sonra onay; modül sayfasından yüklenen dosyadaki bağımlı
+  sayfalar (ORDER'da önce gelenler) da önce işlenir; boş hücre mevcut değeri değiştirmez, `-` siler;
+  silme içe aktarımla yapılmaz; eşleştirme anahtarı (slug/kod/barkod) kılavuzda yazar.
+- **Seed'ler idempotent.** Ekipman tipi `slug`'ı benzersizdir; açılıştaki göç kodu aynı
+  slug'lı ikinci kaydı siler. Yeni tip eklerken mevcut slug'ları kontrol et.
+- Sistemle gelen 10 ana kategori (`iletisim`, `navigasyon`, `aydinlatma`,
+  `tibbiilkyardim`, `teknik_kurtarma`, `arama_tespit`, `el_aletleri`, `kkd`, `barinma`,
+  `bilisim`) seed'den gelir; ikonları açılışta sistem değerine döner.
+- **AKE silinmez**, personel ve ekipman devredildikten sonra pasife alınır; pasif AKE'nin
+  slug'ı başka birime verilmez. Pasife alma alt birimlere de iner.
+- Gerçek ekipman/personel verisi (seri no, TC, sağlık bilgisi) depoya girmez; örnek
+  dosyalar kullanıcıya ayrıca verilir.
+
+## 4. Alan modeli (özet)
+
+- **Organizasyon:** tek koleksiyon, `kademe`: `bakanlik → tasra → il_bolge → ake →
+  alt_birim`, `ust` üst birimi gösterir. `merkezIl` il_bolge/ake/alt_birim için zorunlu.
+  Slug otomatik: AKE `[il plaka 2][ake sıra 2]00` (ör. 340100), alt birim
+  `[ake ilk 4][sıra 2]`. Planlanan: depo ve depo içi birimler (bölüm/raf/kutu/konteyner,
+  taşınabilir olanlar ekipman grubu gibi davranır).
+- **Ana kategori → Ekipman tipi → Demirbaş.** Tip: `altKategori`, `tipNotu` (aynı adlı
+  tipleri ayırır), `slug` (uluslararası MEL etiketi, ör. `static-rope`), `melAciklama`,
+  `ozellikSablonu` (alan, birim, tip, zorunlu), `bakimPeriyodu` (gün),
+  `kalibrasyonGerekli`.
+- **Demirbaş:** `barkod` (sistem üretir) + `nfcId` + `rfidEpc` — kimlik sistemi donanım
+  bağımsızdır ve ileride tüm varlıklara (araç, personel, depo) uygulanır.
+  `durum`: aktif | bakimda | hurda | kayip | gorevde. `orgId` AKE veya alt birim olmalı.
+  Fiyat TL/EUR/USD; ana birim TL, diğerleri fatura tarihindeki TCMB kuruyla hesaplanır.
+  Dinamik `ozellikler` tipin şablonuna göre doldurulur.
+- Bir ekipman aynı anda tek yerde bulunur: grupta değilse depoda, gruptaysa grupta.
+  Hareketler transfer loguna, bakım/kalibrasyon işlemleri bakım loguna işlenir.
+
+## 5. Yol haritası ve tasarım kararları
+
+- Modül sırası: Ekipman → Personel → Eğitim & Sertifika → Raporlama → Ayarlar →
+  Operasyon Takibi (operasyon, sistem kullanılmaya başladıktan sonra).
+- Diğer planlananlar: Sarf (stok takipli, uyarı eşiği, SKT/TETT; uyarı silinmez, üste
+  devredilir), Aksesuar (tipe bağlı, stoksuz), Araç (depoya bağlı, göreve çıkışta plaka
+  onayı), Tedarikçi, İş Grubu, MEL (INSARAG USAR Light/Medium/Heavy + AFAD şablonları;
+  sistem MEL'i kilitli, kullanıcı klonlayabilir; değişiklik önerisi → admin onayı).
+- Roller dinamik: sistem rolleri (Super Admin → Gözlemci) + ara roller; kişi birden çok
+  role sahip olabilir, aynı anda biri aktif. Herkes kendinden aşağıdaki rolleri atar.
+  Ortak standartları (sistem MEL'i vb.) yalnız Admin/Super Admin değiştirir.
+- Personel: akreditasyon kişi ve AKE bazında; akredite ekibe akreditasyonsuz personel
+  girmez; kişi aynı anda tek göreve atanır. Belge gerektiren alanlarda yükleme zorunlu
+  ("daha sonra yükle" eksik belge uyarısı üretir). Sağlık beyanı 8 kategori.
+- Personele alarm mesajı (kırmızı/sarı alarm) isteği düşünülüyor: kimseye ek uygulama
+  kurdurulamaz, her birim farklı SMS sağlayıcısı kullanıyor — karar verilmedi.
+- Raporlanabilecek her şey raporlanacak (teslim-tesellüm tutanakları dahil);
+  audit log tutulacak.
+
+Ayrıntılı kararlar için kullanıcının hafızasındaki AKEKOS notları ve depodaki kod
+birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.
