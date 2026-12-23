@@ -1,12 +1,24 @@
 ---
 name: projelerim-akekos
-description: AKEKOS (Arama Kurtarma Ekipman Kontrol ve Operasyon Sistemi) üzerinde çalışma kuralları. "AKEKOS'a devam ediyoruz", aramakurtarma.istanbul, porsuktasarim/akekos veya arama kurtarma ekipman/personel/MEL modülleriyle ilgili kod ve tasarım isteklerinde kullanılır; projelerim-genel ile birlikte uygulanır.
+description: AKEKOS (Arama Kurtarma Ekipman Kontrol ve Operasyon Sistemi) üzerinde çalışma kuralları. "AKEKOS'a devam ediyoruz", aramakurtarma.istanbul, porsuktasarim/akekos veya arama kurtarma ekipman/personel/MEL modülleriyle ilgili kod ve tasarım isteklerinde kullanılır; kullanılmadan önce projelerim-genel yeteneği mutlaka yüklenir.
 ---
 
 # AKEKOS — proje kuralları
 
-**Önce `projelerim-genel` yeteneğini uygula.** Bu dosya onun üzerine AKEKOS'a özel
-kuralları ekler; çelişkide bu dosya geçerlidir.
+## 0. Zorunlu ön koşul: projelerim-genel
+
+Bu yetenek tek başına kullanılmaz; genel kurallar (teslim, push, README, dil dosyası,
+pasife alma, test) `projelerim-genel` yeteneğindedir ve **her AKEKOS işinde önce o
+yüklenir.** Herhangi bir dosyayı okumadan, soru sormadan veya kod yazmadan önce:
+
+1. `projelerim-genel` yeteneğini Skill aracıyla yükle ve kurallarını uygula.
+2. Yetenek listende yoksa depodaki güncel hâlini oku:
+   `https://github.com/porsuktasarim/projelerim-yetenegi/blob/main/projelerim-genel/SKILL.md`
+   (depoya erişim varsa klonlayıp `projelerim-genel/SKILL.md` dosyasını oku) ve
+   kullanıcıya bir cümleyle "projelerim-genel yüklü değil, Claude'a yüklemelisin" de.
+3. İkisi de mümkün değilse işe başlama; kullanıcıdan `projelerim-genel`'i yüklemesini iste.
+
+Bu dosya genelin üzerine AKEKOS'a özel kuralları ekler; çelişkide bu dosya geçerlidir.
 
 ## 1. Proje bilgisi
 
