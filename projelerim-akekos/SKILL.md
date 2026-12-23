@@ -103,5 +103,16 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
 - Raporlanabilecek her şey raporlanacak (teslim-tesellüm tutanakları dahil);
   audit log tutulacak.
 
+## 6. Bu yeteneğin bakımı
+
+- AKEKOS için yeni bir kural, karar veya değişmez gelince (kullanıcı söylediğinde ya da
+  kodda kalıcı bir düzen kurulduğunda) `porsuktasarim/projelerim-yetenegi` deposunda
+  **bu dosyayı** (`projelerim-akekos/SKILL.md`) güncelle, commit edip `main`'e gönder.
+- Kullanıcı kural için "proje genelinde" derse kural `projelerim-genel/SKILL.md`'ye
+  yazılır, bu dosyaya değil.
+- Gönderimden sonra cevabın sonunda kullanıcıya açıkça **"Skill'i güncelle:
+  projelerim-akekos"** (ya da hangisi değiştiyse) de ve neyin değiştiğini bir-iki cümleyle
+  yaz; kullanıcı yüklü yeteneği kendisi yeniler.
+
 Ayrıntılı kararlar için kullanıcının hafızasındaki AKEKOS notları ve depodaki kod
 birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.

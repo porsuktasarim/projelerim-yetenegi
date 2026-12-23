@@ -34,6 +34,9 @@ cp -r projelerim-yetenegi/projelerim-genel projelerim-yetenegi/projelerim-akekos
 
 ## Güncelleme
 
+- Claude bir yeteneği güncelleyip bu depoya gönderdiğinde "Skill'i güncelle: <ad>" der;
+  yüklü yetenek o klasörden yeniden yüklenir.
+
 - Bir projede yeni bir kural kesinleştiğinde ilgili `SKILL.md` güncellenir; bütün
   projeleri ilgilendiren kural `projelerim-genel`'e, tek projeyi ilgilendiren kural o
   projenin dosyasına yazılır.

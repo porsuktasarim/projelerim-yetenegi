@@ -133,3 +133,15 @@ kullanıcı farklı bir yöntemle hesapladıysa onun sonucunu esas al.
   bağlayacak taahhütlerden kaçın.
 - Kullanıcının kendi metnini düzenlerken içerik/olgu düzeltmesi yapma; o noktaya not
   düş, kararı ona bırak.
+
+## 7. Bu yeteneğin bakımı
+
+- Kullanıcı bir kural için "proje genelinde", "bütün projelerde" ya da "genel kural"
+  derse, ya da bir kural birden çok projeyi açıkça ilgilendiriyorsa:
+  `porsuktasarim/projelerim-yetenegi` deposunda **bu dosyayı** (`projelerim-genel/SKILL.md`)
+  güncelle, commit edip `main`'e gönder.
+- Gönderimden sonra cevabın sonunda kullanıcıya açıkça **"Skill'i güncelle:
+  projelerim-genel"** de ve neyin değiştiğini bir-iki cümleyle yaz; kullanıcı yüklü
+  yeteneği kendisi yeniler.
+- Tek projeyi ilgilendiren kural o projenin yetenek dosyasına yazılır
+  (ör. `projelerim-akekos/SKILL.md`); bu dosyaya yazılmaz.
