@@ -117,6 +117,13 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   Taşınabilir birimler (çanta, kutu, set, ileride araç) operasyon sırasında da doldurulabilir; Operasyon Takibi modülü bunu hesaba katacak.
   Araç, `Konum` tipi `arac`'tır (taşınabilir; plaka/marka/model). Plaka araç kaydında zorunlu DEĞİL,
   ancak operasyona çıkarken zorunludur (Operasyon modülü bunu denetleyecek).
+  Sarf ve Aksesuar ayrı modüldür (`/consumables`, `/accessories`; modeller `Sarf`, `SarfHareketi`, `Aksesuar`):
+  ikisi de ekipman tipine (`ekipmanTipleri`) ve/veya tek tek ekipmana (`ekipmanlar`) çoka çok bağlanır;
+  sarfta stok değişimi yalnız `SarfHareketi` ile (giriş/çıkış/sayım), eşik ve SKT/TETT uyarısı silinmez;
+  SKT/TETT yalnız gıda ve içecekte zorunlu; barkod uzayı ekipman/konum ile ortaktır (`/e/<kod>` hepsini bulur);
+  toplu aktarımda `consumables` (sayfa `sarflar`) ve `accessories` (`aksesuarlar`).
+  Garanti: `garantiBitis` + 60 gün uyarı, bakım kaydında `garantiKapsaminda`. A4 künye `/equipment/:id/kunye`
+  (ana görsel + bilgi; diğer dosyalar "Ekler"). İstatistik blokları ana sayfa/ekipman/depo sayfalarında.
   değil ayrı modüldür (`/depot`). Toplu aktarımda `locations` (sayfa `konumlar`), ekipmanda `konum` sütunu.
 - Bir ekipman aynı anda tek yerde bulunur: grupta değilse depoda, gruptaysa grupta.
   Hareketler transfer loguna, bakım/kalibrasyon işlemleri bakım loguna işlenir.
