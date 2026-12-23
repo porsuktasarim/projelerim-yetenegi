@@ -38,7 +38,7 @@ app.js                 Express, session, flash, method-override, auth, route ba�
 lang/tr.js             TÜM arayüz metinleri (res.locals.t)
 models/                Organization, AnaKategori, EkipmanTipi, Demirbase
 routes/                auth, dashboard, organization, equipment, data (toplu aktarım)
-utils/barcode.js       AKE-YYYYMMDD-XXXXX barkod üretici
+utils/barcode.js       <birim-slug>-YYYYMMDD-XXXXX barkod üretici
 utils/dataIO.js        Excel/CSV/JSON içe-dışa aktarım çekirdeği
 views/<modül>/*.ejs    partials/header + footer (sidebar header içinde)
 seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD listeleri)
@@ -93,6 +93,14 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   `durum`: aktif | bakimda | hurda | kayip | gorevde. `orgId` AKE veya alt birim olmalı.
   Fiyat TL/EUR/USD; ana birim TL, diğerleri fatura tarihindeki TCMB kuruyla hesaplanır.
   Dinamik `ozellikler` tipin şablonuna göre doldurulur.
+- **Barkod biçimi:** `<birim slug>-YYYYMMDD-XXXXX` (ör. `340102-20261223-H8J2G`). Ön ek, ekipmanın
+  kaydedildiği AKE/alt birimin slug'ıdır (slug yoksa `AKE`); ekipman devredilse de barkod
+  **değişmez**. Sunucu kayıtta ön eki zorlar. Eski `AKE-…` barkodlar olduğu gibi kalır.
+- **Etiket adresi:** NFC/RFID etiketine `<alan adı>/e/<barkod>` yazılır; `/e/<kod>` barkod, NFC
+  kimliği veya RFID EPC ile ekipman sayfasına yönlendirir (oturum yoksa girişten sonra döner).
+  Asıl kimlik barkoddur; NFC/RFID kodları ek anahtarlardır.
+- Ekipman fotoğrafları `uploads/equipment/<id>/` altında tutulur, kimlik doğrulamalı rotadan
+  sunulur; kaldırma pasife almadır. `akekos_uploads` birimi kalıcı olmalıdır.
 - Bir ekipman aynı anda tek yerde bulunur: grupta değilse depoda, gruptaysa grupta.
   Hareketler transfer loguna, bakım/kalibrasyon işlemleri bakım loguna işlenir.
 
