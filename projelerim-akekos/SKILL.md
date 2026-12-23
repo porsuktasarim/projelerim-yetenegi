@@ -114,6 +114,7 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   (transfer logu) düşer; içinde ekipman/aktif iç birim olan konum pasife alınamaz. Konumların
   barkodu ekipmanla aynı uzayı paylaşır; `/e/<kod>` ikisini de bulur. Depo organizasyon ağacında
   Konumda onaylı "Boşalt" vardır: alt ağaçtaki tüm ekipman başka konuma taşınır ya da konumsuz kalır, her biri için KonumHareketi yazılır; iç birimler silinmez.
+  Taşınabilir birimler (çanta, kutu, set, ileride araç) operasyon sırasında da doldurulabilir; Operasyon Takibi modülü bunu hesaba katacak.
   değil ayrı modüldür (`/depot`). Toplu aktarımda `locations` (sayfa `konumlar`), ekipmanda `konum` sütunu.
 - Bir ekipman aynı anda tek yerde bulunur: grupta değilse depoda, gruptaysa grupta.
   Hareketler transfer loguna, bakım/kalibrasyon işlemleri bakım loguna işlenir.
