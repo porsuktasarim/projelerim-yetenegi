@@ -101,6 +101,12 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   Asıl kimlik barkoddur; NFC/RFID kodları ek anahtarlardır.
 - Ekipman fotoğrafları `uploads/equipment/<id>/` altında tutulur, kimlik doğrulamalı rotadan
   sunulur; kaldırma pasife almadır. `akekos_uploads` birimi kalıcı olmalıdır.
+- **Bakım akışı:** Bakım ekipman sayfasından açılır/kapatılır (`BakimKaydi` koleksiyonu). Açılınca
+  ekipman `bakimda` olur, kapanınca önceki durumuna döner; sonuç `uygun_degil` ise `bakimda` kalır.
+  Yalnız periyodik bakım ve kalibrasyon (sonucu uygun değil olmayan) son/sonraki bakım tarihini
+  ilerletir (`utils/bakim.js`). Kayıt silinmez: yanlış açılan `iptal`, kapalı olan `aktif:false`.
+  Hurda/kayıp ekipmana bakım açılmaz. Bakım kayıtları toplu aktarımda `maintenance` (sayfa
+  `bakimKayitlari`) olarak yer alır; yalnız kapanmış kayıtlar aktarılır.
 - Bir ekipman aynı anda tek yerde bulunur: grupta değilse depoda, gruptaysa grupta.
   Hareketler transfer loguna, bakım/kalibrasyon işlemleri bakım loguna işlenir.
 
