@@ -1,6 +1,6 @@
 ---
 name: projelerim-genel
-description: Uğur'un (porsuktasarim) web uygulaması projelerinde ortak kurallar. "App yapacağım", "kodlama yapalım", "bir sistem tasarlayalım", yeni modül/proje başlatma veya porsuktasarim depolarından birinde kod yazma isteklerinde kullanılır.
+description: Uğur'un (porsuktasarim) web uygulaması projelerinde ortak kurallar ve yeni proje tanışma sohbeti. "App yapacağım", "kodlama yapalım", "bir sistem tasarlayalım", yeni modül/proje başlatma veya porsuktasarim depolarından birinde kod yazma isteklerinde kullanılır.
 ---
 
 # Projelerim — ortak kurallar
@@ -10,28 +10,70 @@ Bu kurallar porsuktasarim hesabındaki bütün web uygulaması projeleri için g
 Projeye özel bir yetenek varsa (ör. `projelerim-akekos`) önce bu dosya, sonra o dosya
 uygulanır; çelişkide projeye özel kural geçerlidir.
 
-## 1. Çalışmaya başlarken
+## 1. Yeni proje: tanışma sohbeti
+
+"App yapacağım", "bir sistem tasarlayalım" gibi yeni bir projede kod yazmadan önce
+aşağıdaki konuları **sohbet gibi, her mesajda tek soru** sorarak netleştir. Toplu soru
+listesi, çoktan seçmeli form veya anket kartı kullanma; cevabı aldıktan sonra kısa bir
+yorum ya da öneriyle bir sonraki soruya geç. Kullanıcı bir konuyu zaten söylediyse
+onu tekrar sorma.
+
+1. **Konu:** "Projen ne üzerine olacak?" — kim kullanacak, hangi işi kolaylaştıracak,
+   kurum içi mi herkese açık mı.
+2. **Proje adı:** Adını sor. Bu tür sistemler için yaygın bir adlandırma varsa
+   (ör. "… Takip Sistemi", "… Yönetim Sistemi", kısaltmalı adlar: GEMİS, AKEKOS)
+   2–3 ad öner; kısaltmasını ve GitHub depo adını (küçük harf, tireli) da göster.
+3. **Port (ebced):** Ad kesinleşince adın **ebced değerini** hesapla ve port olarak öner.
+   Hesabı harf harf göster ki kullanıcı kontrol edebilsin (aşağıdaki tablo). Değer
+   1024'ten küçük, 65535'ten büyük ya da yaygın bir portla (3000, 3306, 5432, 6379,
+   8080, 27017 …) çakışıyorsa nedenini söyleyip yakın bir alternatif öner. Kullanıcının
+   önceki projelerinde kararlaştırılmış portlar (GEMİS 1138, Tarımsal Proje Takip
+   Sistemi 1763) olduğu gibi kalır.
+4. **Bootstrap sürümü:** Önce güncel durumu kontrol et (`npm view bootstrap versions`
+   ya da web araması), **son 3 ana sürümü** (ör. 5, 4, 3) kısa farklarıyla sor; ana sürüm
+   seçilince o sürümün **ara sürümlerini** (ör. 5.3.x, 5.2.x) sor. Sürüm numarasını
+   ezberden yazma.
+5. **Tasarım / tema:** "Hangi tasarımı kullanmak istersin?" diye sor. Seçilen Bootstrap
+   sürümüyle uyumlu yönetim temalarını öner (ör. Gentelella, AdminLTE, Tabler,
+   CoreUI veya sade Bootstrap); kullanıcının başka projelerde kullandıklarını hatırlat.
+6. **Çalışacağı yer ve dağıtım:** Uygulama her zaman Docker ile paketlenir, ama sor:
+   sunucuya Docker kurulabiliyor mu, kurulu mu? Dağıtım ne ile yapılacak — Coolify,
+   Portainer, doğrudan `docker compose`, başka bir araç? Sunucu kurum içi ağda mı,
+   internete açık mı, alan adı olacak mı?
+7. Bunlardan sonra kısa bir tasarım çıkar (modüller, koleksiyonlar/şemalar, roller, iş
+   akışı, Ayarlar sayfasına gidecekler) ve onay al; büyük kodu onaydan sonra yaz.
+
+### Ebced tablosu (klasik)
+
+| Harf | Değer | Harf | Değer | Harf | Değer |
+|---|---|---|---|---|---|
+| a | 1 | k | 100 (kaf) / 20 (kef) | ş | 300 |
+| b, p | 2 | l | 30 | t | 400 (te) / 9 (tı) |
+| c, ç | 3 | m | 40 | s | 60 (sin) / 500 (se) / 90 (sad) |
+| d | 4 | n | 50 | h | 5 (he) / 8 (ha) / 600 (hı) |
+| e | 5 | o, ö, u, ü, v | 6 | z | 7 (ze) / 700 (zel) / 900 (zı) |
+| f | 80 | r | 200 | g, ğ | 1000 (gayın) / 20 (gef) |
+| ı, i, y | 10 | j | 7 | | |
+
+Latin harfle yazılmış Türkçe ad için tek bir kesin karşılık yoktur. Çok değerli
+harflerde hangi değeri seçtiğini belirt, toplamı göster ve kullanıcının onayına sun;
+kullanıcı farklı bir yöntemle hesapladıysa onun sonucunu esas al.
+
+## 2. Var olan projede çalışmaya başlarken
 
 - **Önce depodaki kodu oku.** Model, route, view ve dil dosyasının gerçek hâli,
   hafızadaki veya konuşmadaki plandan önce gelir. Planlanan şema ile koddaki şema
   farklıysa kodu esas al, farkı kullanıcıya bir cümleyle söyle.
 - Depo adı biliniyorsa doğrudan klonla; bilinmiyorsa `porsuktasarim` hesabındaki
   depoları listeleyip proje adına göre bul, gerekirse sor.
-- "Sistem tasarlayalım" türü isteklerde kod yazmadan önce kısa bir tasarım çıkar:
-  modüller, koleksiyonlar/şemalar, roller, iş akışı, ayarlar sayfasına gidecekler.
-  Kullanıcı onaylamadan büyük kod üretme.
+- Projede seçilmiş Bootstrap sürümüne, temaya ve dağıtım yöntemine sadık kal;
+  değiştirmeyi kullanıcı istemeden önerme.
 - Kullanıcı bir soru sorduysa ya da "bak" dediyse yalnız cevap ver veya bak;
   istenmeyen dosyayı üretme, yeniden yazma.
-
-## 2. Teknoloji yığını (varsayılan)
-
-- Node.js + Express, MongoDB (Mongoose), EJS görünümler, Bootstrap 5, Docker.
-- Yönetim teması projeye göre değişir (Gentelella, AdminLTE 4, Tabler…). Projede
-  hangisi seçildiyse ona sadık kal; yeni projede sor.
-- Dağıtım: Coolify (Hetzner), alan adları Cloudflare'de. Coolify GitHub'daki depodan
-  dağıtır; **değişiklik depoya gönderilmeden canlıya çıkmaz.**
-- Uygulama portu: proje adının **ebced değeri** (ör. Görev Emri İcmal Sistemi → 1138,
-  Tarımsal Proje Takip Sistemi → 1763). Yeni projede port önerirken bunu hesapla.
+- Varsayılan yığın: Node.js + Express, MongoDB (Mongoose), EJS görünümler, Bootstrap,
+  Docker. Dağıtım projeye göre değişir (Coolify, Portainer, docker compose…);
+  hangisi kullanılıyorsa değişikliğin canlıya nasıl çıktığını ona göre anlat.
+  Depodan otomatik dağıtım varsa **değişiklik depoya gönderilmeden canlıya çıkmaz.**
 
 ## 3. Kod kuralları
 
@@ -67,8 +109,11 @@ uygulanır; çelişkide projeye özel kural geçerlidir.
 - **Depoya erişim yoksa:** yalnız değişen/eklenen dosyaları, depo köküne doğrudan
   açılacak klasör yapısıyla zip olarak ver; yanına
   `git add . && git commit -m '...' && git push` komutunu yaz. Projenin paket adlandırma
-  kuralı varsa (ör. `urug###`, `misweb proje ###`) ona uy; her 10. pakette README'yi
-  (ve varsa mimari rehberini) güncelle.
+  kuralı varsa (ör. `urug###`, `misweb proje ###`) ona uy.
+- **README her 5 gönderimde güncellenir.** Depoya yapılan her 5. push'ta (zip teslimde
+  her 5. pakette) README ve varsa mimari rehberi projenin güncel hâline göre gözden
+  geçirilip güncellenir. Kaçıncı gönderimde olunduğunu `git log` ile say; sayım belirsizse
+  güncellemeyi yap.
 - Yeni sütun/alan/modül eklendiyse README ve varsa kılavuz belgeleri de aynı teslimde
   güncellenir.
 - Gönderimden önce yükle-çalıştır testi yap (en azından `node -e "require(...)"`,

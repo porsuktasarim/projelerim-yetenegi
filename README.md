@@ -5,7 +5,7 @@ içindeki `SKILL.md` dosyası Claude'a o konuda hangi kurallarla çalışacağı
 
 | Klasör | Ne zaman kullanılır | İçerik |
 |---|---|---|
-| [`projelerim-genel`](projelerim-genel/SKILL.md) | "App yapacağım", "kodlama yapalım", "bir sistem tasarlayalım" gibi isteklerde ve porsuktasarim depolarındaki her kod işinde | Bütün projelerde ortak kurallar: teknoloji yığını, dil dosyası, pasife alma, toplu içe/dışa aktarım, Coolify dağıtımı, teslim ve commit kuralları |
+| [`projelerim-genel`](projelerim-genel/SKILL.md) | "App yapacağım", "kodlama yapalım", "bir sistem tasarlayalım" gibi isteklerde ve porsuktasarim depolarındaki her kod işinde | Yeni projede sohbet şeklinde tanışma (konu, ad, ebced port, Bootstrap sürümü, tema, Docker ve dağıtım aracı) ve bütün projelerde ortak kurallar: dil dosyası, pasife alma, toplu içe/dışa aktarım, teslim, commit ve her 5 push'ta README güncellemesi |
 | [`projelerim-akekos`](projelerim-akekos/SKILL.md) | "AKEKOS'a devam ediyoruz" ve AKEKOS (aramakurtarma.istanbul, `porsuktasarim/akekos`) ile ilgili her işte | AKEKOS'un kod yapısı, değişmez kuralları, alan modeli ve yol haritası. `projelerim-genel` ile birlikte uygulanır |
 
 ## İlişki
