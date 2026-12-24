@@ -167,8 +167,10 @@ birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.
 - Çıktılardaki logo kuralları tek tabloda tutulur: `utils/logo.js` → `KURALLAR`. Dayanak: Bakanlık Yayın Yönetmeliği md. 17(1) (birim yayınlarında Bakanlık adı ve logosu zorunlu) ve md. 24 (kurumsal kimlik kılavuzuna uygun kullanım). Künye/tutanak/rapor: Bakanlık logosu üst solda zorunlu, bağlı birimin (en yakın logolu üst birim) logosu üst sağda; etiket ve listelerde logo yok. Yeni resmî çıktı eklenince `LOGO.cikti('<tür>', orgId)` kullanılır.
 - Kurumsal Kimlik Kılavuzu ayrıntıları (boşluk, renk, boyut) kılavuz PDF'i alınınca `KURALLAR`'a işlenir.
 
-## Ek karar: organizasyon türleri, tam/kısa ad, künye anteti
+## Ek karar: birim türleri (Ayarlar), tam/kısa/antet adı, künye anteti
 
-- Organizasyonda `ad` **tam ad**, `kisaAd` kısa addır. Kademeler: Bakanlık › Genel Müdürlük/Taşra/Enstitü › İl/Bölge/Enstitü › AKE › Alt birim. `tur` alanı: `genel_mudurluk | tasra | enstitu` (2. kademe), `il | bolge | enstitu` (3. kademe); boşsa üst birimden çıkarılır (İl Müdürlükleri altı: il, Genel Müdürlük altı: bölge). Enstitü Bakanlığa ya da Genel Müdürlüğe bağlı olabilir; AKE il/bölge/enstitüye, Bakanlığa bağlı enstitüye de bağlanabilir.
-- Resmî ad `Organization.resmiAd`: il → "<ad> İl Tarım ve Orman Müdürlüğü"; bölge → "<GM kısa ad> <bölge adı>"; enstitü → adı. Künye anteti: üst satır bu resmî ad, ikinci satır AKE tam adı, üçüncü satır "Ekipman Künyesi".
+- Hiyerarşi türleri koda gömülü değildir: `BirimTuru` koleksiyonu, **Ayarlar › Birim Türleri**'nden yönetilir (`routes/settings.js`, `seeds/birimTuru.js` idempotent). Her türün: adı, `sonek` (resmî adın sonuna eklenir: "İl Tarım ve Orman Müdürlüğü", "Bölge Müdürlüğü", "Enstitü Müdürlüğü", "Arama Kurtarma Ekibi"), `uyari` (birim eklenirken ad alanının altında gösterilir), isteğe bağlı `ust` (bağlanabileceği üst türler; boşsa kısıt yok), `rol` (bakanlik | birim | ake | alt_birim; sistem türleri kilitli).
+- Organizasyon kaydı `birimTuru` taşır; `kademe` türden ve üst birimden otomatik çıkar (Bakanlık altı → tasra, diğer ara birimler → il_bolge). `ad` tam addır, `kisaAd` kısa ad, `antetAdi` isteğe bağlı aynen basılacak ad. Resmî ad = `Organization.resmiAd` (antet adı varsa o, yoksa ad + tür soneki; ad zaten sonekle bitiyorsa tekrarlanmaz). AKE kaydının adına yalnız "İSTAR" yazılır.
+- Künye anteti: üst satır AKE'nin bağlı olduğu birimin resmî adı (örn. "İstanbul İl Tarım ve Orman Müdürlüğü"), ikinci satır AKE'nin resmî adı, üçüncü satır "Ekipman Künyesi".
+- Excel: `birimTuru` sütunu (tür kodu/adı); eski dosyalarda yalnız `kademe` varsa varsayılan tür atanır.
 - Logo ölçüleri Kurumsal Kimlik Kılavuzu'ndan (`utils/logo.js` KURALLAR): en az 30 mm genişlik, 5 mm güvenli alan, oran/renk değiştirilmez.
