@@ -166,3 +166,9 @@ birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.
 - Her organizasyon kaydına (Bakanlık, taşra, il/bölge, AKE, alt birim) logo yüklenebilir (`Organization.logo`, `uploads/logos/`, yetkili rotayla sunulur). Logo yalnız sığdırılarak küçültülür; kırpılmaz, renk/efekt uygulanmaz; SVG kabul edilmez.
 - Çıktılardaki logo kuralları tek tabloda tutulur: `utils/logo.js` → `KURALLAR`. Dayanak: Bakanlık Yayın Yönetmeliği md. 17(1) (birim yayınlarında Bakanlık adı ve logosu zorunlu) ve md. 24 (kurumsal kimlik kılavuzuna uygun kullanım). Künye/tutanak/rapor: Bakanlık logosu üst solda zorunlu, bağlı birimin (en yakın logolu üst birim) logosu üst sağda; etiket ve listelerde logo yok. Yeni resmî çıktı eklenince `LOGO.cikti('<tür>', orgId)` kullanılır.
 - Kurumsal Kimlik Kılavuzu ayrıntıları (boşluk, renk, boyut) kılavuz PDF'i alınınca `KURALLAR`'a işlenir.
+
+## Ek karar: organizasyon türleri, tam/kısa ad, künye anteti
+
+- Organizasyonda `ad` **tam ad**, `kisaAd` kısa addır. Kademeler: Bakanlık › Genel Müdürlük/Taşra/Enstitü › İl/Bölge/Enstitü › AKE › Alt birim. `tur` alanı: `genel_mudurluk | tasra | enstitu` (2. kademe), `il | bolge | enstitu` (3. kademe); boşsa üst birimden çıkarılır (İl Müdürlükleri altı: il, Genel Müdürlük altı: bölge). Enstitü Bakanlığa ya da Genel Müdürlüğe bağlı olabilir; AKE il/bölge/enstitüye, Bakanlığa bağlı enstitüye de bağlanabilir.
+- Resmî ad `Organization.resmiAd`: il → "<ad> İl Tarım ve Orman Müdürlüğü"; bölge → "<GM kısa ad> <bölge adı>"; enstitü → adı. Künye anteti: üst satır bu resmî ad, ikinci satır AKE tam adı, üçüncü satır "Ekipman Künyesi".
+- Logo ölçüleri Kurumsal Kimlik Kılavuzu'ndan (`utils/logo.js` KURALLAR): en az 30 mm genişlik, 5 mm güvenli alan, oran/renk değiştirilmez.
