@@ -174,3 +174,15 @@ birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.
 - Künye anteti: üst satır AKE'nin bağlı olduğu birimin resmî adı (örn. "İstanbul İl Tarım ve Orman Müdürlüğü"), ikinci satır AKE'nin resmî adı, üçüncü satır "Ekipman Künyesi".
 - Excel: `birimTuru` sütunu (tür kodu/adı); eski dosyalarda yalnız `kademe` varsa varsayılan tür atanır.
 - Logo ölçüleri Kurumsal Kimlik Kılavuzu'ndan (`utils/logo.js` KURALLAR): en az 30 mm genişlik, 5 mm güvenli alan, oran/renk değiştirilmez.
+
+## 7. Personel modülü kararları (Aralık 2026)
+
+- **Kapsam:** iç personel (kendi AKE'si, yedek üye dahil) ve dış personel (kurum dışı, başka AKE, operasyonda geçici görevli). Her kişide kamu/özel ve "çalıştığı birim/kurum" (serbest metin) bulunur; imza satırlarında görünebilmeleri için dış/geçici kayıtlar da tutulur.
+- **TC kimlik ve pasaport no:** isteğe bağlı; AES-256-GCM ile **şifreli** saklanır (`utils/gizli.js`), ayrıca HMAC-SHA256 ile mükerrer kontrolü yapılır. Listelerde maskeli görünür, tam hâli yalnız "göster" tıklamasıyla açılır ve günlüğe yazılır; dışa aktarımda **yazılmaz**. Anahtar `VERI_ANAHTARI` ortam değişkenidir (depoya girmez, en az 16 karakter, ayrıca yedeklenir). Roller gelince "göster" yetkiye bağlanır.
+- **Hesap:** tüm iç personelin kullanıcı hesabı olur (bakım herkes tarafından girilir); dış/geçici personelde hesap isteğe bağlıdır.
+- **Sağlık:** hastalık ayrıntısı serbest metin olarak sisteme girmez; yalnız belge + geçerlilik + uygunluk durumu tutulur.
+- **Deneyimli programı:** akredite olmayan kişiye akredite bir personel ekip lideri/yönlendirici olarak atanır (`deneyimli`, `deneyimliTarih`). Atananın akredite olma denetimi akreditasyon aşamasında eklenir.
+- **Belge türleri** Ayarlar'dan yönetilir (seed: Üye Bilgi Formu, İkametgâh, Sağlık Bilgi Formu, Üye Katılım Beyannamesi, KKD Teslim Tutanağı, Etik Hususlar, İlk Yardımcı Belgesi, Gönüllülük Başvurusu, Çalışma Belgesi, İş Yeri Sağlık Raporu, Aşı Kartı, Eğitim Sertifikaları). Zorunlu/süreli/iç-dış bayrakları vardır; belge yüklemesi "daha sonra yükle" ile boş bırakılabilir, eksik belge uyarı üretir.
+- **KKD zimmeti:** envanterden ayrı, Ayarlar'dan yönetilen **KKD kalemleri** listesi (22 kalem seed); beden alanı tek satır virgüllü (`M,L,XL` / `40,42,44`), boşsa bedensiz. Kişi zimmeti bu listeden oluşur, tutanak yazdırılır.
+- **Akreditasyon:** ekip ve kişi **ayrı** akredite olur. Hizmet alanları ve her alanın düzeyleri (Kentsel: hafif/orta/ağır, Doğa: yüksek/orta/düşük…) **seed'siz**, Ayarlar'dan elle girilir. Kişi aynı hizmet alanında yalnız **bir** aktif akreditasyona sahip olabilir (ör. iki kentsel ekipte olamaz), farklı alanda (kentsel + doğa) olabilir. Akredite ekibe akreditasyonsuz personel girmez. Akreditasyon geçişinde eski kayıt kapatılır, silinmez.
+- **Aşamalar:** (1) personel kaydı, hesap, Ayarlar listeleri — yapıldı (`068445a`); (2) belgeler + süre takibi, KKD zimmet ve tutanak; (3) akreditasyon. Roller ayrı iştir; o zamana dek giriş yalnız kullanıcı adıyladır.
