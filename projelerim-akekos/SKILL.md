@@ -36,12 +36,16 @@ Bu dosya genelin üzerine AKEKOS'a özel kuralları ekler; çelişkide bu dosya 
 ```
 app.js                 Express, session, flash, method-override, auth, route bağlama
 lang/tr.js             TÜM arayüz metinleri (res.locals.t)
-models/                Organization, AnaKategori, EkipmanTipi, Demirbase, BakimKaydi, Konum, KonumHareketi
-routes/                auth, dashboard, organization, equipment, data (toplu aktarım)
+models/                Organization, BirimTuru, AnaKategori, EkipmanTipi, Demirbase, BakimKaydi, Konum, KonumHareketi, Sarf, Aksesuar,
+                       Personel, PersonelBelge, BelgeTuru, HizmetAlani, KkdKalemi, KkdStok, KkdZimmet, Ayar
+routes/                auth, dashboard, organization, equipment, depot, supply, scan, settings, data (toplu aktarım),
+                       personnel, personnelDocs (belgeler, /personnel/documents), personnelKkd (zimmet, tutanak)
 utils/barcode.js       <birim-slug>-XXXXX barkod üretici
 utils/dataIO.js        Excel/CSV/JSON içe-dışa aktarım çekirdeği
+utils/gizli.js         TC/pasaport şifreleme (AES-256-GCM + HMAC + maske)
+utils/belge.js         belge yükleme denetimi, özel dizine kayıt, süre/eksik hesabı; utils/ozelEngel.js; utils/antet.js (çıktı anteti)
 views/<modül>/*.ejs    partials/header + footer (sidebar header içinde)
-seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD listeleri)
+seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD listeleri), birimTuru.js, belgeTuru.js, kkdKalemi.js
 ```
 
 - Model alan adları şu an **Türkçe** (`ad`, `kademe`, `ust`, `seriNo`, `durum`…).
@@ -184,6 +188,7 @@ birincil kaynaktır; bu dosya güncel değilse kodu esas al ve farkı belirt.
 - **Mentorluk (deneyimli programı):** mentorluk **ekip bazlıdır**, kişiye bağlanmaz. Yalnız akredite **olmayan** ekipler için görünür; bir ekibe birden çok akredite kişi mentör olarak atanır. Mentör o ekibin üyesi değildir (kendi akredite ekibinde üyedir; orada tanımlıysa ekip lideri / lider yardımcısı gibi bir görevi olabilir, mentörlük bundan ayrıdır). Akredite olma denetimi akreditasyon aşamasında yapılır; kişi kaydında yönlendirici alanı yoktur.
 - **Belge türleri** Ayarlar'dan yönetilir (seed: Üye Bilgi Formu, İkametgâh, Sağlık Bilgi Formu, Üye Katılım Beyannamesi, KKD Teslim Tutanağı, Etik Hususlar, İlk Yardımcı Belgesi, Gönüllülük Başvurusu, Çalışma Belgesi, İş Yeri Sağlık Raporu, Aşı Kartı, Eğitim Sertifikaları). Zorunlu/süreli/iç-dış bayrakları vardır; belge yüklemesi "daha sonra yükle" ile boş bırakılabilir, eksik belge uyarı üretir.
 - **KKD zimmeti (aşama 2B, yapıldı):** envanterden ayrı, Ayarlar'dan yönetilen **KKD kalemleri** listesi (kullanıcının zimmet tutanağındaki 25 kalem seed; bedenler bilerek boş, elle girilir); beden alanı tek satır virgüllü (`M,L,XL` / `40,42,44`), boşsa bedensiz, doluysa zimmette beden seçimi zorunlu. Kişi zimmeti bu listeden oluşur (kalem, beden, adet, teslim/iade tarihi; iade = geçmişe geçer, hatalı kayıt = pasife alma). Tutanak `/personnel/:id/kkd/tutanak` antetli A4; zimmetli kalemler "Var" sütununda beden/adetle işaretlenir; TC basılmaz. İmzalı taraması KKD Teslim Tutanağı belgesi olarak yüklenir.
+- **KKD stoku:** her kalemin **stok girişleri** (`KkdStok`: marka, model, renk, miktar, alım tarihi, fatura no) Ayarlar › KKD Kalemleri › "Stok girişleri"nde tutulur. **Girişler düzenlenmez**: aynı markadan farklı tarihte alım yeni kayıt olur, hatalı kayıt pasife alınır. Kalem miktarı aktif girişlerin toplamıdır; zimmetli = iade edilmemiş aktif zimmetlerin adet toplamı; depoda = miktar − zimmetli (negatifse kırmızı). Stok sayfası giriş, çıkış (zimmet) ve iade hareketlerini tarih sırasıyla gösterir, her girişin çıkan/kalan adedini verir. Zimmet verirken isteğe bağlı stok girişi seçilir; marka/model/renk girişten gelir (elle de yazılır) ve zimmet kaydında **verildiği andaki bilgi olarak** saklanır. Tutanağın **2. sayfası** zimmetli her kalem için malzeme, beden, marka, model, renk, adet listeler (zimmet yoksa basılmaz). Zimmet aktarımında (`personel_kkd`) marka/model/renk sütunları vardır.
 - **Akreditasyon:** ekip ve kişi **ayrı** akredite olur. Hizmet alanları ve her alanın düzeyleri (Kentsel: hafif/orta/ağır, Doğa: yüksek/orta/düşük…) **seed'siz**, Ayarlar'dan elle girilir. Kişi aynı hizmet alanında yalnız **bir** aktif akreditasyona sahip olabilir (ör. iki kentsel ekipte olamaz), farklı alanda (kentsel + doğa) olabilir. Akredite ekibe akreditasyonsuz personel girmez. Akreditasyon geçişinde eski kayıt kapatılır, silinmez.
 - **Belge yükleme (aşama 2A):** yalnız **PDF, JPEG, PNG**; tür dosya adından değil **içerik imzasından** anlaşılır; en çok 5 dosya. Boyut sınırı (varsayılan 10 MB) ve süre uyarısı eşiği (varsayılan 60 gün) **Ayarlar › Genel Ayarlar**'dadır (`Ayar` modeli, çalışma anında okunur). Kişisel belgeler `uploads/_ozel/` altında rastgele adla durur; **`/uploads` statik sunumundan çıkarılmıştır** (`utils/ozelEngel.js`), yalnız kimlik doğrulamalı rotadan `nosniff` + `no-store` ile sunulur. Yeni kişisel/özel dosya türü de `_ozel` altına konur, statik sunuma konmaz. Belge/dosya kaldırma = pasife alma (dosya diskte kalır).
 - **Aşama 2 yetkisizdir:** giriş yapan herkes tüm personel belgelerini görür; yetki katmanı gelince ekip kapsamına bağlanacak (bkz. aşağı).

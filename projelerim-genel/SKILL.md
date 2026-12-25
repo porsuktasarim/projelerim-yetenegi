@@ -98,6 +98,24 @@ kullanıcı farklı bir yöntemle hesapladıysa onun sonucunu esas al.
   şifre veya .env girmez**; örnek veriler uydurma olur. `.gitignore` içinde en az
   `node_modules/` ve `.env` bulunur.
 
+### Kişisel veri ve yüklenen dosyalar
+
+- **Hassas kimlik alanları** (T.C. kimlik no, pasaport no gibi) isteğe bağlıysa isteğe bağlı bırakılır;
+  doluysa **şifreli saklanır** (AES-256-GCM, anahtar ortam değişkeninde, depoda ve veritabanında yok),
+  mükerrer kontrolü/arama için **HMAC** tutulur, ekranda **maskeli** gösterilir, tam değer yalnız
+  "göster" tıklamasıyla açılır (günlüğe yazılır) ve **dışa aktarılmaz**. Anahtarın ayrıca yedeklenmesi
+  gerektiği kullanıcıya söylenir.
+- **Kişisel belge/dosya statik sunulmaz.** Kimlik, sağlık, ikametgâh gibi dosyalar herkese açık statik
+  klasörün (`/uploads`) dışında tutulur ya da o klasörde statik sunumdan açıkça çıkarılır (kodlanmış,
+  büyük/küçük harf ve `../` yazımları dahil engellenir) ve yalnız kimlik doğrulamalı rotadan
+  `X-Content-Type-Options: nosniff` ve `Cache-Control: no-store` ile verilir. Dosya adı rastgele üretilir.
+- **Yükleme denetimi:** izin verilen türler içerik imzasından (magic bytes) anlaşılır, dosya adındaki
+  uzantıya ve istemcinin bildirdiği türe güvenilmez; boyut sınırı ve dosya sayısı vardır. Boyut sınırı ve
+  süre uyarısı gibi eşikler kodda gömülü değil **Ayarlar**'dan değiştirilebilir.
+- **Düzeltme yerine yeni kayıt:** sayım/stok girişi, zimmet gibi hareket kayıtları düzenlenmez; yeni
+  durum yeni kayıt olur, hatalı kayıt pasife alınır (geçmiş korunur). Çıktıya basılan bilgi (marka, model,
+  beden vb.) kayıt anındaki hâliyle saklanır.
+
 ## 4. Teslim
 
 - Kullanıcı dosyaları **bütün olarak** incelemeyi sever; parça parça yamalar başka
