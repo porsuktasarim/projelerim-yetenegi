@@ -148,7 +148,7 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   role sahip olabilir, aynı anda biri aktif. Herkes kendinden aşağıdaki rolleri atar.
   Ortak standartları (sistem MEL'i vb.) yalnız Admin/Super Admin değiştirir.
 - Personel: akreditasyon kişi ve AKE bazında; akredite ekibe akreditasyonsuz personel
-  girmez; kişi aynı anda tek göreve atanır. Belge gerektiren alanlarda yükleme zorunlu
+  girmez; kişi ekipte birden çok göreve sahip olabilir (bkz. §7). Belge gerektiren alanlarda yükleme zorunlu
   ("daha sonra yükle" eksik belge uyarısı üretir). Sağlık beyanı 8 kategori.
 - Personele alarm mesajı (kırmızı/sarı alarm) isteği düşünülüyor: kimseye ek uygulama
   kurdurulamaz, her birim farklı SMS sağlayıcısı kullanıyor — karar verilmedi.
