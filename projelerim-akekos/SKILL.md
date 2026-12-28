@@ -70,6 +70,9 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
   diğer tablolar `views/partials/siralama.ejs` ile tarayıcıda sıralanır (`data-v` sıralama
   değeri, `data-sirala="hayir"` sütunu hariç tutar, `data-siralama="kapali"` tabloyu hariç
   tutar). Yeni liste görünümü bu düzene uyar.
+- **Birim rengi.** Organizasyonda `renk` (#rrggbb, isteğe bağlı; boşsa kimlikten otomatik —
+  `utils/renk.js`). Personel listesinde bağlı birimin yanında, aktif üyesi olunan her ekip için
+  bir renkli nokta (title = ekip adı) gösterilir.
 - **Toplu aktarım.** Neredeyse her modül Excel/CSV/JSON ile yüklenebilir ve aynı yapıyla
   dışa aktarılabilir olacak. Yeni bir modül eklerken:
   1. `utils/dataIO.js` → `STRUCTURE` içine sütunları (anahtar, zorunluluk Y/C/N/X, tip,
