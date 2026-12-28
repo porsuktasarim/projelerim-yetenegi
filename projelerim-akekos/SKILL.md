@@ -64,6 +64,12 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
 - **Her metin `lang/tr.js`'de.** Menü başlıkları, düğmeler, flash ve hata mesajları,
   Excel kılavuz metinleri, sütun açıklamaları dahil. Yeni modülde önce dil anahtarlarını
   ekle, sonra view/route yaz.
+- **Liste sıralaması.** Her liste tablosunun sütun başlığı tıklanınca sıralar. Sayfalamalı
+  listeler sunucuda sıralanır (`utils/siralama.js`, görünümde `siraTh(alan, etiket)`,
+  `?sirala=&yon=`, tabloya `data-siralama="sunucu"`, sayfalama bağlantılarına `siraEk`);
+  diğer tablolar `views/partials/siralama.ejs` ile tarayıcıda sıralanır (`data-v` sıralama
+  değeri, `data-sirala="hayir"` sütunu hariç tutar, `data-siralama="kapali"` tabloyu hariç
+  tutar). Yeni liste görünümü bu düzene uyar.
 - **Toplu aktarım.** Neredeyse her modül Excel/CSV/JSON ile yüklenebilir ve aynı yapıyla
   dışa aktarılabilir olacak. Yeni bir modül eklerken:
   1. `utils/dataIO.js` → `STRUCTURE` içine sütunları (anahtar, zorunluluk Y/C/N/X, tip,
