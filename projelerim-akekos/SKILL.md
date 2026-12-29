@@ -169,10 +169,10 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
 
 ## 5b. Operasyon Takibi ve AFAD formları (karar)
 
-- **AFAD formlarının görünümü değişmez** (üst bilgi, alt bilgi, içerik aynen kalır). Formlar yeniden çizilmez:
-  orijinal şablon PDF'i `assets/formlar/` altında durur, `pdf-lib` ile olduğu gibi gömülür, değerler boş
-  alanlara yazılır. Çalışma anında LibreOffice gerekmez. Yeni form: şablonu temizle → PDF → `tools/formlar/kutu_cikar.py`
-  ile `.layout.json` → `utils/formlar/tanim/<kod>.js` + `index.js` + `lang/tr.js` içinde `opf.<kod>`.
+- **AFAD formları baştan çizilir** (karar değişti, Dec 2026: "şeklen değişmez" kuralı kalktı; mikro düzen değişikliği serbest):
+  `utils/formlar/belge.js` (pdfkit) form tanımından (`tanim/<kod>.js`, `dsl.js`) A4 PDF çizer; şablon PDF'e yazma yöntemi bırakıldı.
+  Başlıkta sol üstte AFAD logosu, sağ üstte AFAD Akredite rozeti (`assets/logolar/`), ortada form adı. Düzenleme alanları aynı tanımdan türer.
+  Yeni form: `tanim/<kod>.js` + `index.js` + `lang/tr.js` içinde `opf.<kod>` + `ASAMALAR`.
 - Her form boş ve dolu çıktı alınabilir; kayıt `OperasyonForm.degerler` içinde tutulur, sonradan tamamlanıp yeniden basılır.
 - Tüm çıktılarda isteğe bağlı olarak ilgili AKE logosu **çok silik arka plan** olarak eklenir; kullanıcı onay kutusuyla seçer (varsayılan kapalı).
 - "HİZMETE ÖZEL" AFAD kitaplarının metni depoya girmez (depo herkese açık); yalnız form yapıları kendi ifadelerimizle yazılır.
