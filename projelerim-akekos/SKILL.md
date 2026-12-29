@@ -178,7 +178,11 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
 - "HİZMETE ÖZEL" AFAD kitaplarının metni depoya girmez (depo herkese açık); yalnız form yapıları kendi ifadelerimizle yazılır.
   Gerçek ad, telefon, TC, telsiz seri no ve kişisel belgeler depoya girmez; şablonlar boş olur ve kurum/ekip adı içermez.
 - Operasyon: ekip (alt birim) başına görev; ceride adımları, göreve özel kadro (rol ve telsiz kodu kişiye değil göreve bağlı),
-  ekip kimliği `TUR` + ekip no. Yetki: ekipte `oku` görür/çıktı alır, `duzenle` (Ekip Lideri) kaydeder, `yonet` pasife alır.
+  ekip kimliği `TUR` + ekip no (ekip no = bağlı AKE'nin kısa adı, ör. İSTAR).
+- Operasyon sayfası iki sütunlu: **sağda sıralı süreç** (toplanma → hazırlık/brifing → intikal → çalışma alanı → sonlandırma),
+  solda seçilen işin düzenlemesi ve çıktısı. Süreçle ilgili her doldurulacak şey operasyona girildiğinde sağ listede görünür.
+  Sıra: operasyon başlat → arama listesi (ekibin aktif üyelerinden yüklenir) → gelenler imza atar (katılım/imza listesi) → diğer belgeler.
+  Yeni belge eklerken `utils/operasyon.js` içindeki `ASAMALAR` listesine eklenir. Yetki: ekipte `oku` görür/çıktı alır, `duzenle` (Ekip Lideri) kaydeder, `yonet` pasife alır.
 
 ## 6. Bu yeteneğin bakımı
 
