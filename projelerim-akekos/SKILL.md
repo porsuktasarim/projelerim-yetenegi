@@ -167,6 +167,19 @@ seeds/                 anaKategori.js (10 sabit kategori), ekipmanTipi.js (AFAD 
 - Raporlanabilecek her şey raporlanacak (teslim-tesellüm tutanakları dahil);
   audit log tutulacak.
 
+## 5b. Operasyon Takibi ve AFAD formları (karar)
+
+- **AFAD formlarının görünümü değişmez** (üst bilgi, alt bilgi, içerik aynen kalır). Formlar yeniden çizilmez:
+  orijinal şablon PDF'i `assets/formlar/` altında durur, `pdf-lib` ile olduğu gibi gömülür, değerler boş
+  alanlara yazılır. Çalışma anında LibreOffice gerekmez. Yeni form: şablonu temizle → PDF → `tools/formlar/kutu_cikar.py`
+  ile `.layout.json` → `utils/formlar/tanim/<kod>.js` + `index.js` + `lang/tr.js` içinde `opf.<kod>`.
+- Her form boş ve dolu çıktı alınabilir; kayıt `OperasyonForm.degerler` içinde tutulur, sonradan tamamlanıp yeniden basılır.
+- Tüm çıktılarda isteğe bağlı olarak ilgili AKE logosu **çok silik arka plan** olarak eklenir; kullanıcı onay kutusuyla seçer (varsayılan kapalı).
+- "HİZMETE ÖZEL" AFAD kitaplarının metni depoya girmez (depo herkese açık); yalnız form yapıları kendi ifadelerimizle yazılır.
+  Gerçek ad, telefon, TC, telsiz seri no ve kişisel belgeler depoya girmez; şablonlar boş olur ve kurum/ekip adı içermez.
+- Operasyon: ekip (alt birim) başına görev; ceride adımları, göreve özel kadro (rol ve telsiz kodu kişiye değil göreve bağlı),
+  ekip kimliği `TUR` + ekip no. Yetki: ekipte `oku` görür/çıktı alır, `duzenle` (Ekip Lideri) kaydeder, `yonet` pasife alır.
+
 ## 6. Bu yeteneğin bakımı
 
 - AKEKOS için yeni bir kural, karar veya değişmez gelince (kullanıcı söylediğinde ya da
